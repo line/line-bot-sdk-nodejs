@@ -181,6 +181,104 @@ describe("messagingApi", () => {
     });
   });
 
+  it.each([
+    {
+      name: "a shared acquisition and usage deadline",
+      period: { endTimestamp: 1700003600 },
+      expectedPeriod: '{"endTimestamp":1700003600}',
+    },
+    {
+      name: "an acquisition deadline and ticket expiration",
+      period: { acquireEndTimestamp: 1700003600, expirationDay: 7 },
+      expectedPeriod: '{"acquireEndTimestamp":1700003600,"expirationDay":7}',
+    },
+    {
+      name: "ticket expiration without an acquisition deadline",
+      period: { expirationDay: 7 },
+      expectedPeriod: '{"expirationDay":7}',
+    },
+    {
+      name: "no period fields",
+      period: {},
+      expectedPeriod: "{}",
+    },
+  ])("creates a coupon with $name", async ({ period, expectedPeriod }) => {
+    let requestCount = 0;
+    server.use(
+      http.post("https://api.line.me/v2/bot/coupon", async ({ request }) => {
+        requestCount++;
+        equal(request.headers.get("content-type"), "application/json");
+        deepEqual(await request.json(), {
+          acquisitionCondition: { type: "normal" },
+          maxUseCountPerTicket: 1,
+          startTimestamp: 1700000000,
+          title: "Test Coupon",
+          visibility: "PUBLIC",
+          timezone: "ASIA_TOKYO",
+          ...JSON.parse(expectedPeriod),
+        });
+        return HttpResponse.json({ couponId: "testCouponId" });
+      }),
+    );
+
+    const request: messagingApi.CouponCreateRequest = {
+      acquisitionCondition: { type: "normal" },
+      maxUseCountPerTicket: 1,
+      startTimestamp: 1700000000,
+      title: "Test Coupon",
+      visibility: "PUBLIC",
+      timezone: "ASIA_TOKYO",
+      ...period,
+    };
+    const res = await client.createCoupon(request);
+    equal(requestCount, 1);
+    deepEqual(res, { couponId: "testCouponId" });
+  });
+
+  it.each([
+    {
+      name: "an acquisition deadline and ticket expiration",
+      acquireEndTimestamp: 1700003600,
+      expirationDay: 7,
+    },
+    {
+      name: "unlimited acquisition and ticket expiration",
+      acquireEndTimestamp: null,
+      expirationDay: 7,
+    },
+    {
+      name: "no acquisition deadline or ticket expiration",
+      acquireEndTimestamp: null,
+      expirationDay: null,
+    },
+  ])(
+    "gets a coupon with $name",
+    async ({ acquireEndTimestamp, expirationDay }) => {
+      const response: messagingApi.CouponResponse = {
+        couponId: "testCouponId",
+        endTimestamp: 1700608400,
+        acquireEndTimestamp,
+        expirationDay,
+      };
+      let requestCount = 0;
+      server.use(
+        http.get("https://api.line.me/v2/bot/coupon/testCouponId", () => {
+          requestCount++;
+          return HttpResponse.json(response);
+        }),
+      );
+
+      const res = await client.getCouponDetail("testCouponId");
+      equal(requestCount, 1);
+      deepEqual(res, {
+        couponId: "testCouponId",
+        endTimestamp: 1700608400,
+        acquireEndTimestamp,
+        expirationDay,
+      });
+    },
+  );
+
   it("get coupon list", async () => {
     let requestCount = 0;
     server.use(
