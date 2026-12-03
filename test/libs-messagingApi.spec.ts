@@ -2,7 +2,7 @@ import { messagingApi } from "../lib/index.js";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { deepEqual, equal } from "node:assert";
-import { rejects } from "node:assert/strict";
+import { deepStrictEqual, rejects } from "node:assert/strict";
 
 import { describe, it, beforeAll, afterAll, afterEach } from "vitest";
 
@@ -208,7 +208,7 @@ describe("messagingApi", () => {
       http.post("https://api.line.me/v2/bot/coupon", async ({ request }) => {
         requestCount++;
         equal(request.headers.get("content-type"), "application/json");
-        deepEqual(await request.json(), {
+        deepStrictEqual(await request.json(), {
           acquisitionCondition: { type: "normal" },
           maxUseCountPerTicket: 1,
           startTimestamp: 1700000000,
@@ -232,7 +232,7 @@ describe("messagingApi", () => {
     };
     const res = await client.createCoupon(request);
     equal(requestCount, 1);
-    deepEqual(res, { couponId: "testCouponId" });
+    deepStrictEqual(res, { couponId: "testCouponId" });
   });
 
   it.each([
@@ -270,7 +270,7 @@ describe("messagingApi", () => {
 
       const res = await client.getCouponDetail("testCouponId");
       equal(requestCount, 1);
-      deepEqual(res, {
+      deepStrictEqual(res, {
         couponId: "testCouponId",
         endTimestamp: 1700608400,
         acquireEndTimestamp,
