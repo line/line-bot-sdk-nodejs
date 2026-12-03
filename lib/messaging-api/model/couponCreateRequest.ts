@@ -14,7 +14,7 @@ import { AcquisitionConditionRequest } from "./acquisitionConditionRequest.js";
 import { CouponRewardRequest } from "./couponRewardRequest.js";
 
 /**
- * Request object for creating a coupon. Contains all configurable coupon properties.
+ * Request object for creating a coupon. Contains all configurable coupon properties. Specify the coupon period using one of these patterns: - endTimestamp - acquireEndTimestamp with expirationDay - expirationDay only - no period fields
  */
 export type CouponCreateRequest = {
   acquisitionCondition: AcquisitionConditionRequest;
@@ -33,9 +33,19 @@ export type CouponCreateRequest = {
    */
   description?: string;
   /**
-   * Coupon expiration time (epoch seconds). Coupon cannot be used after this time.
+   * End time for coupon acquisition and usage (epoch seconds). Users can acquire and use the coupon until this time. Do not specify with acquireEndTimestamp or expirationDay.
    */
-  endTimestamp: number;
+  endTimestamp?: number;
+  /**
+   * End time for coupon acquisition (epoch seconds). Acquisition has no end time when this field is omitted. Specify with expirationDay, and do not specify with endTimestamp.
+   */
+  acquireEndTimestamp?: number;
+  /**
+   * Number of days a ticket remains usable after acquisition. The ticket expires at the end of the day this many days after it is acquired.
+   * Minimum: 1
+   * Maximum: 365
+   */
+  expirationDay?: number;
   /**
    * URL of the main image representing the coupon. Displayed in the coupon list.
    */
