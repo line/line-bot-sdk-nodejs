@@ -31,9 +31,19 @@ export type CouponResponse = {
    */
   description?: string;
   /**
-   * Coupon expiration time (epoch seconds). Coupon cannot be used after this time.
+   * End time for coupon usage (epoch seconds). Contains the endTimestamp specified at creation, or a future timestamp when endTimestamp was omitted.
    */
   endTimestamp?: number;
+  /**
+   * End time for coupon acquisition (epoch seconds). Null when acquisition has no end time.
+   */
+  acquireEndTimestamp?: number | null;
+  /**
+   * Number of days a ticket remains usable after acquisition. Null when the coupon does not expire based on the ticket acquisition date.
+   * Minimum: 1
+   * Maximum: 365
+   */
+  expirationDay?: number | null;
   /**
    * URL of the main image representing the coupon. Displayed in the coupon list.
    */
