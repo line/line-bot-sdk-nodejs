@@ -13,13 +13,19 @@
     schedule: ["after 1am and before 4am"],
   },
   minimumReleaseAge: "7 days",
+  // Override the default ignorePaths to let Renovate manage dependencies under examples/.
   ignorePaths: ["**/node_modules/**", "**/test/**"],
+  // To prevent libraries in optionalDependencies from being removed from the lock file
   constraints: {
     npm: "12.2.3",
   },
   packageRules: [
     {
       labels: ["dependency upgrade", "line-openapi-update"],
+      // In many cases, we would like to update line-openapi by dispatching the GitHub workflow during working
+      // hours, as there are code changes.
+      // If that is forgotten, there's a possibility that line-openapi updates or code changes won't happen at
+      // all, so we allow it to run at night just in case.
       schedule: ["after 11pm", "before 4am"],
       matchPackageNames: ["/line-openapi/"],
     },
