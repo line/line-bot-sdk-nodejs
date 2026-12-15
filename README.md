@@ -47,7 +47,17 @@ However, if a feature that was publicly released is discontinued for business re
 
 ## Contributing
 
-Please check [CONTRIBUTING](CONTRIBUTING.md) before making a contribution.
+As of December 2026, this project no longer accepts pull requests.
+
+We appreciate everyone who wants to help improve this project.
+
+Please report bugs and share ideas for improvements by [opening an issue][issue-tracker].
+You do not need to provide code. Tell us about the problem you are experiencing or the behavior you
+would like, and we can consider implementing the changes ourselves.
+
+[issue-tracker]: https://github.com/line/line-bot-sdk-nodejs/issues
+
+See [CONTRIBUTING](CONTRIBUTING.md) for more information.
 
 ## License
 ```
