@@ -1,9 +1,9 @@
 package line.bot.generator.pebble;
 
 import io.pebbletemplates.pebble.PebbleEngine;
+import io.pebbletemplates.pebble.attributes.methodaccess.AllowlistMethodAccessValidator;
 import io.pebbletemplates.pebble.loader.ClasspathLoader;
 import io.pebbletemplates.pebble.loader.DelegatingLoader;
-import io.pebbletemplates.pebble.loader.FileLoader;
 import org.openapitools.codegen.api.AbstractTemplatingEngineAdapter;
 import org.openapitools.codegen.api.TemplatingExecutor;
 
@@ -21,6 +21,11 @@ public class PebbleTemplateAdapter extends AbstractTemplatingEngineAdapter {
             new ClasspathLoader()
         )))
         .autoEscaping(false)
+        // Pebble 4.2 requires explicit access to the model getters used by our templates.
+        .methodAccessValidator(AllowlistMethodAccessValidator.builder()
+            .allowDefaults()
+            .allowPackages("org.openapitools.codegen", "io.swagger.v3.oas.models")
+            .build())
         .extension(new MyPebbleExtension())
         .build();
 
@@ -39,7 +44,10 @@ public class PebbleTemplateAdapter extends AbstractTemplatingEngineAdapter {
     }
 
     @Override
-    public String compileTemplate(TemplatingExecutor generator, Map<String, Object> bundle, String templateFile) throws IOException {
+    public String compileTemplate(
+            TemplatingExecutor generator,
+            Map<String, Object> bundle,
+            String templateFile) throws IOException {
         String modifiedTemplate = this.getModifiedFileLocation(templateFile)[0];
 
         StringWriter writer = new StringWriter();
