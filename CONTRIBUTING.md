@@ -1,12 +1,16 @@
 # How to contribute to LINE Bot SDK for Node.js
 
-First of all, thank you so much for taking your time to contribute! LINE Bot SDK
-for Node.js is not very different from any other open source projects you are aware of. It will
-be amazing if you could help us by doing any of the following:
+As of December 2026, this project no longer accepts pull requests.
 
-- File an issue in [the issue tracker](https://github.com/line/line-bot-sdk-nodejs/issues) to report bugs and propose new features and improvements.
-- Ask a question using [the issue tracker](https://github.com/line/line-bot-sdk-nodejs/issues) (__Please ask only about this SDK__).
-- Contribute your work by sending [a pull request](https://github.com/line/line-bot-sdk-nodejs/pulls).
+We appreciate everyone who wants to help improve this project.
+
+Please report bugs and share ideas for improvements by [opening an issue][issue-tracker].
+You do not need to provide code. Tell us about the problem you are experiencing or the behavior you
+would like, and we can consider implementing the changes ourselves.
+
+[issue-tracker]: https://github.com/line/line-bot-sdk-nodejs/issues
+
+You can also ask questions in the issue tracker. Please ask only about this SDK.
 
 ## Development
 
@@ -48,7 +52,7 @@ Especially for bug fixes, please follow this flow for testing and development:
 
 ### Run your code in your local
 
-You can use the example projects under `examples/` to test your changes locally before submitting a pull request.
+You can use the example projects under `examples/` to test your changes locally during development.
 See each example's README for instructions.
 
 ### Run CI tasks in your local
@@ -60,7 +64,7 @@ The following npm scripts are available for development:
 * `npm run build`: Build TypeScript code into JavaScript. The built files will be placed in `dist/`.
 * `npm run checkAll`: Run the full set of checks executed in CI.
 
-We test, lint and build on CI, but it is always nice to check them before uploading a pull request.
+We test, lint and build on CI, but it is always nice to check them during development.
 For details on the commands executed in the CI, please refer to `.github/workflows/test.yml`.
 
 ### Documentation
@@ -81,6 +85,6 @@ Good documentation ensures that contributors and users can easily read and under
 
 ## Contributor license agreement
 
-When you are sending a pull request and it's a non-trivial change beyond fixing typos, please make sure to sign
+For past non-trivial contributions beyond typo fixes, please make sure to sign
 [the ICLA (individual contributor license agreement)](https://cla-assistant.io/line/line-bot-sdk-nodejs). Please
 [contact us](mailto:dl_oss_dev@linecorp.com) if you need the CCLA (corporate contributor license agreement).
