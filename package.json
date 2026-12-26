@@ -81,7 +81,7 @@
   },
   "overrides": {
     "typedoc": {
-      "minimatch": "^6.2.3"
+      "minimatch": "^11.0.0"
     },
     "vite": "^8.0.0"
   },
